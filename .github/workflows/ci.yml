@@ -5,6 +5,10 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # The merge queue builds each queued group on a temporary ref and waits for
+  # the required checks to report there — without this trigger, queued PRs
+  # wait forever for checks that never start.
+  merge_group:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -22,11 +26,11 @@ jobs:
           - os: windows-latest
             node-version: '22'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'pnpm'
@@ -40,6 +44,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # Every core dep must flow through a single-minor catalog (one hoisted
+      # copy of @sigx/reactivity). Cheap static check; fails fast before build/test.
+      - name: Verify catalog
+        run: pnpm verify:catalog
+
       - name: Typecheck
         run: pnpm typecheck
 
@@ -52,11 +61,11 @@ jobs:
   verify-pack:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
@@ -68,13 +77,17 @@ jobs:
         run: pnpm verify:pack
 
   coverage:
+    # Already ran on the PR, and not a required check, so the queue doesn't
+    # wait for it. If you make this job (or a status it reports, e.g.
+    # `codecov/patch`) required, drop this guard, or queued PRs wait forever.
+    if: github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
@@ -89,7 +102,7 @@ jobs:
         run: pnpm test:coverage
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage/coverage-final.json

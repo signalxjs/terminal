@@ -1,6 +1,6 @@
 {
     "name": "@sigx/runtime-terminal",
-    "version": "0.6.2",
+    "version": "0.13.0",
     "description": "Terminal renderer for SignalX",
     "type": "module",
     "main": "./dist/index.js",
@@ -15,7 +15,7 @@
         "dist"
     ],
     "scripts": {
-        "build": "vite build && tsgo --emitDeclarationOnly",
+        "build": "vite build && tsc --emitDeclarationOnly",
         "dev": "vite build --watch"
     },
     "keywords": [
@@ -37,15 +37,17 @@
     "bugs": {
         "url": "https://github.com/signalxjs/terminal/issues"
     },
-    "dependencies": {
-        "@sigx/reactivity": ">=0.6.0 <0.7.0",
-        "@sigx/runtime-core": ">=0.6.0 <0.7.0"
+    "peerDependencies": {
+        "@sigx/reactivity": "^1.0.0",
+        "@sigx/runtime-core": "^1.0.0"
     },
     "devDependencies": {
-        "@sigx/vite": "^0.4.7",
-        "@types/node": "^22.0.0",
-        "typescript": "^5.9.3",
-        "vite": "^8.0.3"
+        "@sigx/vite": "catalog:",
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.5",
+        "@sigx/reactivity": "catalog:",
+        "@sigx/runtime-core": "catalog:"
     },
     "publishConfig": {
         "access": "public"

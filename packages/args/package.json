@@ -1,6 +1,6 @@
 {
     "name": "@sigx/args",
-    "version": "0.6.2",
+    "version": "0.13.0",
     "description": "Fluent, type-aware command & argument parser for CLIs — chainable arg builders, nested subcommands, headless help catalog",
     "type": "module",
     "main": "./dist/index.js",
@@ -15,7 +15,7 @@
         "dist"
     ],
     "scripts": {
-        "build": "vite build && tsgo --emitDeclarationOnly",
+        "build": "vite build && tsc --emitDeclarationOnly",
         "dev": "vite build --watch"
     },
     "keywords": [
@@ -40,10 +40,10 @@
         "url": "https://github.com/signalxjs/terminal/issues"
     },
     "devDependencies": {
-        "@sigx/vite": "^0.4.7",
-        "@types/node": "^22.0.0",
-        "typescript": "^5.9.3",
-        "vite": "^8.0.3"
+        "@sigx/vite": "catalog:",
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.5"
     },
     "publishConfig": {
         "access": "public"

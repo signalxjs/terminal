@@ -2,5 +2,13 @@ packages:
   - packages/*
   - examples/*
 
+# Single source of truth for the SignalX core version. Every package references
+# these as "catalog:", which pnpm rewrites to the range below on pack/publish.
+# Keep core single-minor (^X.Y.0) — two @sigx/reactivity copies break reactivity.
+catalog:
+  '@sigx/reactivity': ^1.0.0
+  '@sigx/runtime-core': ^1.0.0
+  '@sigx/vite': ^1.0.0
+
 onlyBuiltDependencies:
   - esbuild

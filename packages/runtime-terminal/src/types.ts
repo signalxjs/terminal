@@ -13,6 +13,3 @@ declare module '@sigx/runtime-core' {
         element: TerminalNode;
     }
 }
-
-// Export to make this a module
-export { };
