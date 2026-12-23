@@ -13,13 +13,13 @@ export const FormsDemo = component(() => {
         <Col>
             <Text color="dim">Tab between fields. Type in the input; Space toggles; ↑/↓ or j/k in lists.</Text>
             <Spacer size={1} />
-            <Input model={name} label="Name" placeholder="type your name…" />
+            <Input model={() => name.value} label="Name" placeholder="type your name…" />
             <Spacer size={1} />
-            <Checkbox model={agree} label="I agree to the terms" />
+            <Checkbox model={() => agree.value} label="I agree to the terms" />
             <Spacer size={1} />
             <Select
                 label="Fruit"
-                model={fruit}
+                model={() => fruit.value}
                 options={[
                     { label: 'Apple', value: 'apple' },
                     { label: 'Banana', value: 'banana' },
@@ -29,7 +29,7 @@ export const FormsDemo = component(() => {
             <Spacer size={1} />
             <Radio
                 label="Size"
-                model={size}
+                model={() => size.value}
                 options={[
                     { label: 'Small', value: 's' },
                     { label: 'Medium', value: 'm' },

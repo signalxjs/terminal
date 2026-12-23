@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **The README's `Input` example binds** (#139). It passed `model={() => name}`, a getter that returns the signal instead of reading it, so nothing was bound and typing changed nothing (and it did not typecheck). For a primitive signal the form is `model={() => name.value}`. The showcase, which passed the signal itself, uses that form too, and CI now typechecks every example (`pnpm typecheck:examples`).
+
 ## [0.13.0] - 2026-09-18
 
 ### Changed

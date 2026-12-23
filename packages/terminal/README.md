@@ -30,7 +30,7 @@ const App = component(() => {
 
   return () => (
     <box border="single" borderColor="cyan" label="Greeting">
-      <Input model={() => name} label="Name" autofocus />
+      <Input model={() => name.value} label="Name" autofocus />
       <br />
       <text color="green">Hello, {name.value || 'world'}!</text>
       <br />

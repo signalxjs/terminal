@@ -9,7 +9,7 @@ export const NavigationDemo = component(() => {
             <Text color="dim">Tab to focus the switcher, then ←/→ (or h/l) to change tabs.</Text>
             <Spacer size={1} />
             <Tabs
-                model={tab}
+                model={() => tab.value}
                 options={[
                     { label: 'Overview', value: 'overview' },
                     { label: 'Details', value: 'details' },
