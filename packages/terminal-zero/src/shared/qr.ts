@@ -248,7 +248,7 @@ function addVersionInfo(matrix: (boolean | null)[][], version: number) {
 
 const MASK_FUNCTIONS: ((row: number, col: number) => boolean)[] = [
     (r, c) => (r + c) % 2 === 0,
-    (r, _) => r % 2 === 0,
+    (r) => r % 2 === 0,
     (_, c) => c % 3 === 0,
     (r, c) => (r + c) % 3 === 0,
     (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
