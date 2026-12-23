@@ -55,6 +55,11 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # After Build: the examples resolve @sigx/terminal to its built types, the
+      # ones a user gets. The root typecheck covers packages/* only.
+      - name: Typecheck examples
+        run: pnpm typecheck:examples
+
       - name: Test
         run: pnpm test
 
