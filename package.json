@@ -19,7 +19,7 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "test:coverage": "vitest run --passWithNoTests --coverage",
-    "typecheck": "tsgo --noEmit",
+    "typecheck": "tsc --noEmit",
     "lint": "oxlint packages/args/src packages/runtime-terminal/src packages/terminal-zero/src packages/terminal-ui/src packages/terminal/src packages/terminal-dev/src",
     "lint:fix": "oxlint --fix packages/args/src packages/runtime-terminal/src packages/terminal-zero/src packages/terminal-ui/src packages/terminal/src packages/terminal-dev/src",
     "publish:dry": "node scripts/publish.js --dry-run",
@@ -36,14 +36,13 @@
     "version:check": "node scripts/check-versions.js"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@typescript/native-preview": "7.0.0-dev.20260517.1",
-    "@vitest/coverage-v8": "^4.1.5",
-    "happy-dom": "^20.9.0",
-    "oxlint": "^1.63.0",
-    "typescript": "^6.0.3",
-    "vite": "^8.0.11",
-    "vitest": "^4.1.5"
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^4.1.12",
+    "happy-dom": "^21.0.4",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
   },
   "keywords": [
     "SignalX",

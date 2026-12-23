@@ -35,7 +35,7 @@
         "dist"
     ],
     "scripts": {
-        "build": "vite build && tsgo --emitDeclarationOnly",
+        "build": "vite build && tsc --emitDeclarationOnly",
         "dev": "vite build --watch"
     },
     "keywords": [
@@ -69,9 +69,9 @@
         "@sigx/reactivity": "catalog:",
         "@sigx/runtime-core": "catalog:",
         "@sigx/vite": "catalog:",
-        "@types/node": "^22.0.0",
-        "typescript": "^5.9.3",
-        "vite": "^8.0.3"
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.5"
     },
     "publishConfig": {
         "access": "public"

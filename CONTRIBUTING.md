@@ -23,7 +23,7 @@ pnpm build
 | Script | What it does |
 | --- | --- |
 | `pnpm build` | Builds `@sigx/runtime-terminal`, then `@sigx/terminal`. |
-| `pnpm typecheck` | Runs `tsgo --noEmit` across all sources. |
+| `pnpm typecheck` | Runs `tsc --noEmit` across all sources. |
 | `pnpm lint` | Runs `oxlint` on `packages/*/src`. |
 | `pnpm test` | Runs `vitest run`. |
 | `pnpm verify:pack` | Packs every public package and inspects what would ship to npm. |

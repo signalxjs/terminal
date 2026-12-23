@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **`@sigx/terminal-dev` requires `vite` `^8.4.5`** (was `^8.0.3`). The rest of the dependency refresh is dev tooling only (TypeScript 7, `@types/node` 26); SignalX core and sibling versions are unchanged.
+
 ## [0.13.0] - 2026-09-18
 
 ### Changed
