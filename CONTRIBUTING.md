@@ -23,7 +23,8 @@ pnpm build
 | Script | What it does |
 | --- | --- |
 | `pnpm build` | Builds `@sigx/runtime-terminal`, then `@sigx/terminal`. |
-| `pnpm typecheck` | Runs `tsc --noEmit` across all sources. |
+| `pnpm typecheck` | Runs `tsc --noEmit` across `packages/*`. |
+| `pnpm typecheck:examples` | Typechecks every app in `examples/` against the built packages, so run `pnpm build` first. Runs in CI. |
 | `pnpm lint` | Runs `oxlint` on `packages/*/src`. |
 | `pnpm test` | Runs `vitest run`. |
 | `pnpm verify:pack` | Packs every public package and inspects what would ship to npm. |
@@ -33,7 +34,7 @@ pnpm build
 ## Pre-push checklist
 
 ```bash
-pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm verify:pack
+pnpm lint && pnpm typecheck && pnpm build && pnpm typecheck:examples && pnpm test && pnpm verify:pack
 ```
 
 ## Releasing

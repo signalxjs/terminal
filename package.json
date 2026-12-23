@@ -20,6 +20,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --passWithNoTests --coverage",
     "typecheck": "tsc --noEmit",
+    "typecheck:examples": "pnpm --filter \"./examples/*\" --fail-if-no-match --no-bail run typecheck",
     "lint": "oxlint packages/args/src packages/runtime-terminal/src packages/terminal-zero/src packages/terminal-ui/src packages/terminal/src packages/terminal-dev/src",
     "lint:fix": "oxlint --fix packages/args/src packages/runtime-terminal/src packages/terminal-zero/src packages/terminal-ui/src packages/terminal/src packages/terminal-dev/src",
     "publish:dry": "node scripts/publish.js --dry-run",

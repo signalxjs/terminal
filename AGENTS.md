@@ -161,7 +161,8 @@ pnpm build
 pnpm test         # vitest run
 pnpm test:watch   
 pnpm test:coverage
-pnpm typecheck    # tsc --noEmit
+pnpm typecheck    # tsc --noEmit (packages/* only)
+pnpm typecheck:examples # each example against the BUILT @sigx/terminal types: run pnpm build first (CI gate)
 pnpm lint         # oxlint
 pnpm lint:fix     
 pnpm verify:pack  # verify npm pack output is sane
