@@ -47,7 +47,7 @@
         "url": "https://github.com/signalxjs/terminal/issues"
     },
     "dependencies": {
-        "vite": "^8.4.5"
+        "vite": "^8.0.3"
     },
     "peerDependencies": {
         "@sigx/runtime-core": "^1.0.0"
