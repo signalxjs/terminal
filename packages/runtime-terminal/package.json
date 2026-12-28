@@ -45,7 +45,7 @@
         "@sigx/vite": "catalog:",
         "@types/node": "^26.6.12",
         "typescript": "^7.0.2",
-        "vite": "^8.4.5",
+        "vite": "^8.4.6",
         "@sigx/reactivity": "catalog:",
         "@sigx/runtime-core": "catalog:"
     },
